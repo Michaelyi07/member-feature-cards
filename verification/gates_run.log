@@ -1,0 +1,29 @@
+================================================================
+[PASS] G1 file_count==12
+       12 PNGs expected, found 12
+[PASS] G2 per_feature==2 (x6)
+       features with both formats: 6/6
+[PASS] G3 dimensions_exact
+       exact-dimension PNGs: 12/12 (1080x1920 + 1242x1656; 1242/1656=0.75)
+[PASS] G4 copy_lengths<=20/3x14
+       6 features; benefit lens [13, 15, 16, 17, 17, 18] (max<=20); point max lens [4, 4, 4, 4, 5, 6] (each<=14)
+[PASS] G4b manifest_bound_to_master
+       every benefit string present in master/poster.html FEATURES table
+[PASS] G5a master_denylist_0
+       denylist hits in master source: none
+[PASS] G5b fictional_markers_present
+       required fictional markers missing: none (示例科技有限公司 / 张三（虚构） / example.invalid per order examples)
+[PASS] G5c rendered_copy_ok
+       12 rendered reports all benefit_ok and points_ok (per-feature benefit lens [15, 17, 17, 18, 16, 13], each feature's two specs identical; all<=20)
+[PASS] G6a single_master_source
+       one master/poster.html drives all renders (?feature=&spec= params)
+[PASS] G6b master_edit_syncs_all
+       before/after IDAT pixel-diff nonzero for 12/12 (?master=edit recolors via :root variables only — one edit, all sync)
+[PASS] G7 filename_convention
+       ClawHunt_MemberFeature_<slug>_<size>-v1 (hyphen before v1; scope.json underscore form realized with hyphen, same family convention)
+[PASS] G8 png_chunks_valid
+       12/12 valid PNG chunks (no broken iCCP; rendered with --force-color-profile=srgb)
+[PASS] G9 fig_source_present
+       Member Feature Cards — Master and 6 Instances.fig (134341 bytes)
+================================================================
+TOTAL 13 gates, 0 failed

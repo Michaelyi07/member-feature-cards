@@ -1,0 +1,14 @@
+{
+  "name": "S4-BRAND-011 Feature Card Builder v3",
+  "id": "s4-brand-011-feature-card-builder",
+  "api": "1.0.0",
+  "editorType": [
+    "figma"
+  ],
+  "main": "code.js",
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ]
+  }
+}

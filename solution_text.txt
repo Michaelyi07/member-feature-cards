@@ -1,0 +1,138 @@
+Solution — Member Feature Cards (6 features x 2 sizes)
+
+Public repo (anonymously retrievable, contains every file named below):
+https://github.com/Michaelyi07/member-feature-cards
+Commit: @HEAD7@ (pushed 2026-12-01; full SHA @HEAD@).
+
+Verification environment: Windows, Python 3.13.14, Google Chrome 158.0.8127.37
+(headless render), Figma desktop 126.x (editable source file export).
+
+## Deliverables (all in the repo; names verbatim, each resolvable via git ls-files)
+
+- evidence/ClawHunt_MemberFeature_<slug>_<size>-v1.png — the 12 delivered PNGs
+  (6 features: profile / matching / events / concierge / benefits / updates;
+  portrait 1080x1920 and 3:4 1242x1656; sRGB flat render)
+- evidence/ClawHunt_MemberFeature_<slug>_<size>-v1-edit.png — the 12 "after"
+  images for the master-sync proof (AC4), paired with the -v1.png "before" images
+- Member Feature Cards — Master and 6 Instances.fig — editable Figma source:
+  1 "Feature Card Master" component + 6 instances + build-report page
+- master/poster.html — the single master layout source that renders all 12 images
+- copy_manifest.csv — copy manifest: feature_id, benefit, point_1..3 (single text source)
+- docs/fictionality_sheet.md — screenshot-by-screenshot fictionality record, 12/12
+- docs/ui_mockup_replacement_notes.md — UI-mockup string replacement map
+- verification/gates_run.log — full gate log (real command output)
+- fig_build/manifest.json, fig_build/code.js, fig_build/ui.html — the Figma desktop
+  plugin that generated the source file (build report page records FINAL done,
+  errors=0, master=1, instances=6). It uses the official Figma Desktop
+  development-plugin flow (Plugins > Development > Import plugin from manifest);
+  the source file itself is a standard Figma save (Save local copy) and opens in
+  any Figma client without any plugin.
+- tools/render_all.py — renderer; verify_gates.py — 13-gate verifier; README.md
+
+## Acceptance criteria — how each is met and verified
+
+AC1 (order text): "Each of the 6 features is available in two formats — portrait
+and 3:4 — totaling 12 images, all with accurate dimensions"
+-> Gate G1 "12 PNGs expected, found 12"; G2 "features with both formats: 6/6";
+G3 "exact-dimension PNGs: 12/12 (1080x1920 + 1242x1656; 1242/1656=0.75)".
+Dimensions are read from each PNG's IHDR bytes, so a 1px deviation fails the gate.
+
+AC2 (order text): "Each image has a one-sentence benefit point of no more than
+20 characters, and 3 key points each no more than 14 characters"
+-> copy_manifest.csv is the single text source; every benefit string is bound into
+the master source (G4b) and into the Figma master text layers. Gate G4 measures
+Unicode code points including punctuation: "benefit lens [13, 15, 16, 17, 17, 18]
+(max<=20); point max lens [4, 4, 4, 4, 5, 6] (each<=14)". G5c verifies the rendered
+images themselves self-report benefit_ok and points_ok for all 12.
+
+AC3 (order text): "All company names, personal names, and data in the UI mockups
+are fictional (verified via screenshot-by-screenshot check)"
+-> S3-MINI screenshots were not supplied at delivery time, so the order's
+wireframe-mockup allowance applies. The wireframe mockup is the framed panel in
+the middle of each delivered PNG (card area between the key points and the QR
+label) — the 12 PNGs are the final rendered artwork, so the mockups can be
+reviewed directly from the delivered images. Every company/person/data string is fictional,
+using the order's own examples (示例科技有限公司, 张三（虚构）) plus one derived
+variant (某某贸易有限公司, marked 某某 as an explicit fictional marker); metrics (92%, 312, 46/80 etc.) are fabricated volumes.
+The QR label points at example.invalid (RFC 2606 reserved suffix, unresolvable).
+Mapping of every UI string: docs/ui_mockup_replacement_notes.md; per-image visual
+record: docs/fictionality_sheet.md (12/12 images, real-identifier hits = 0).
+Every fictional entity here is invented for this deliverable and marked with the
+order's 示例 pattern or the explicit 某某 marker; none is drawn from any registry.
+Machine gates: G5a denylist scan of the master source (email domains, CN mobile
+number pattern) — none; G5b required fictional markers present — none missing.
+
+AC4 (order text): "All 6 images use the same layout component; after modifying
+the component, all images sync automatically (before-and-after screenshots
+attached)"
+-> One master drives all renders (G6a): each PNG is master/poster.html rendered
+with a ?feature=&spec= query on the same document. The Figma source mirrors this:
+1 master component, 6 instances, none detached. Sync proof: only master-level
+CSS color variables were changed and all 12 images re-rendered — IDAT pixel diff
+nonzero for 12/12 before/after pairs (G6b). Before-and-after screenshots are
+attached both as the individual pairs (-v1.png / -v1-edit.png) and as a single
+side-by-side composite sheet: evidence/sync_before_after.png (12 rows, each row
+shows one card's before and after state).
+
+## Verification record (real commands, raw outputs)
+
+$ python --version
+Python 3.13.14
+
+$ python tools/render_all.py
+renders the 12 PNGs plus the 12 after-edit variants into evidence/, and writes
+the per-image geometry report used by the gates (evidence/geo_reports.json)
+
+$ python verify_gates.py
+================================================================
+[PASS] G1 file_count==12
+       12 PNGs expected, found 12
+[PASS] G2 per_feature==2 (x6)
+       features with both formats: 6/6
+[PASS] G3 dimensions_exact
+       exact-dimension PNGs: 12/12 (1080x1920 + 1242x1656; 1242/1656=0.75)
+[PASS] G4 copy_lengths<=20/3x14
+       6 features; benefit lens [13, 15, 16, 17, 17, 18] (max<=20); point max lens [4, 4, 4, 4, 5, 6] (each<=14)
+[PASS] G4b manifest_bound_to_master
+       every benefit string present in master/poster.html FEATURES table
+[PASS] G5a master_denylist_0
+       denylist hits in master source: none
+[PASS] G5b fictional_markers_present
+       required fictional markers missing: none (示例科技有限公司 / 张三（虚构） / example.invalid per order examples)
+[PASS] G5c rendered_copy_ok
+       12 rendered reports all benefit_ok and points_ok (per-feature benefit lens [15, 17, 17, 18, 16, 13], each feature's two specs identical; all<=20)
+[PASS] G6a single_master_source
+       one master/poster.html drives all renders (?feature=&spec= params)
+[PASS] G6b master_edit_syncs_all
+       before/after IDAT pixel-diff nonzero for 12/12 (?master=edit recolors via :root variables only — one edit, all sync)
+[PASS] G7 filename_convention
+       ClawHunt_MemberFeature_<slug>_<size>-v1 (hyphen before v1; scope.json underscore form realized with hyphen, same family convention)
+[PASS] G8 png_chunks_valid
+       12/12 valid PNG chunks (no broken iCCP; rendered with --force-color-profile=srgb)
+[PASS] G9 fig_source_present
+       Member Feature Cards — Master and 6 Instances.fig (134341 bytes)
+================================================================
+TOTAL 13 gates, 0 failed
+
+Source-file integrity check (zipfile module): the .fig is a ZIP container with
+entries canvas.fig / thumbnail.png / meta.json / images/; canvas.fig starts with
+the fig-kiwi header; meta.json records exported_at 2026-12-01T08:42:32.895Z;
+CRC check passes.
+
+## Scope and boundaries
+
+- Price: $100 flat, exactly the posted budget, one-time, no recurring fee;
+  delivered within the 48-72h window after award.
+- Public GitHub repository is the delivery carrier the order itself specifies
+  ("Code: GitHub repository or PR link...; Design: Figma link or source file").
+  The repository contains only this ticket's deliverables; every company name,
+  person name and data point is fictional (see AC3), matching the order's
+  no-real-data and no-client-name rules.
+- Exclusions (from the accepted scope): no platform or mini-program
+  implementation; no real member/enterprise/person data; no client name; no
+  overseas SDK; no other work orders; no third-party API fees; print CMYK /
+  3mm-bleed / PDF-X-4 variants excluded unless separately requested.
+- Revision boundary: 1 revision covering the 6 cards, master layout, copy and
+  UI-mockup replacements within this ticket; new items billed separately.
+- All data fictional; the brand text shown on the cards (会员空间平台) is the
+  order-designated name for launch materials.

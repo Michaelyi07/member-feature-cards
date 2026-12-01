@@ -1,0 +1,566 @@
+{
+ "profile_portrait": {
+  "feature": "profile",
+  "spec": "portrait",
+  "master_edit": false,
+  "benefit_text": "填一次，全平台资源方都能看见你",
+  "benefit_len": 15,
+  "points": [
+   "一键建档",
+   "信息一次填全",
+   "资源方可见"
+  ],
+  "point_lens": [
+   4,
+   6,
+   5
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "企业档案",
+  "idx": "01",
+  "canvas": "1064x1825",
+  "png": "ClawHunt_MemberFeature_profile_1080x1920-v1.png",
+  "sha256": "cf4c581ea024eaf05167654254c49fb46e7834cfeac8237daefb8e8d3d3faa92"
+ },
+ "profile_34": {
+  "feature": "profile",
+  "spec": "34",
+  "master_edit": false,
+  "benefit_text": "填一次，全平台资源方都能看见你",
+  "benefit_len": 15,
+  "points": [
+   "一键建档",
+   "信息一次填全",
+   "资源方可见"
+  ],
+  "point_lens": [
+   4,
+   6,
+   5
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "企业档案",
+  "idx": "01",
+  "canvas": "1226x1561",
+  "png": "ClawHunt_MemberFeature_profile_1242x1656-v1.png",
+  "sha256": "1a2e28803e02787d9a6ef9327561033f28c94355f68d645974f2c2a1416f8321"
+ },
+ "matching_portrait": {
+  "feature": "matching",
+  "spec": "portrait",
+  "master_edit": false,
+  "benefit_text": "提需求，专员帮你找到合适的会员企业",
+  "benefit_len": 17,
+  "points": [
+   "提交需求",
+   "专员对接",
+   "精准匹配"
+  ],
+  "point_lens": [
+   4,
+   4,
+   4
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "资源对接",
+  "idx": "02",
+  "canvas": "1064x1825",
+  "png": "ClawHunt_MemberFeature_matching_1080x1920-v1.png",
+  "sha256": "88f9a6f056d5f64b3bb4795bab79ea4d0255ed0772e76133788aff4a8928f1e3"
+ },
+ "matching_34": {
+  "feature": "matching",
+  "spec": "34",
+  "master_edit": false,
+  "benefit_text": "提需求，专员帮你找到合适的会员企业",
+  "benefit_len": 17,
+  "points": [
+   "提交需求",
+   "专员对接",
+   "精准匹配"
+  ],
+  "point_lens": [
+   4,
+   4,
+   4
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "资源对接",
+  "idx": "02",
+  "canvas": "1226x1561",
+  "png": "ClawHunt_MemberFeature_matching_1242x1656-v1.png",
+  "sha256": "e85b210f1c29b9915f66025f5eb594cb2a87fd53aff582732e0226108ec86af4"
+ },
+ "events_portrait": {
+  "feature": "events",
+  "spec": "portrait",
+  "master_edit": false,
+  "benefit_text": "公开活动、会员专场、闭门会一键报名",
+  "benefit_len": 17,
+  "points": [
+   "活动日历",
+   "一键报名",
+   "满员候补"
+  ],
+  "point_lens": [
+   4,
+   4,
+   4
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "活动报名",
+  "idx": "03",
+  "canvas": "1064x1825",
+  "png": "ClawHunt_MemberFeature_events_1080x1920-v1.png",
+  "sha256": "13e36ee8ec0cf92b67a47e09680201de59c7ab1aa598968cb9e041990cbe3fbc"
+ },
+ "events_34": {
+  "feature": "events",
+  "spec": "34",
+  "master_edit": false,
+  "benefit_text": "公开活动、会员专场、闭门会一键报名",
+  "benefit_len": 17,
+  "points": [
+   "活动日历",
+   "一键报名",
+   "满员候补"
+  ],
+  "point_lens": [
+   4,
+   4,
+   4
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "活动报名",
+  "idx": "03",
+  "canvas": "1226x1561",
+  "png": "ClawHunt_MemberFeature_events_1242x1656-v1.png",
+  "sha256": "976c47df5960b73fc76e8e8c4017408ba6a77703afbe653d64c99f26316160ef"
+ },
+ "concierge_portrait": {
+  "feature": "concierge",
+  "spec": "portrait",
+  "master_edit": false,
+  "benefit_text": "空间服务与会员权益随时问，疑难转人工",
+  "benefit_len": 18,
+  "points": [
+   "全天在线",
+   "权益咨询",
+   "疑难转人工"
+  ],
+  "point_lens": [
+   4,
+   4,
+   5
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "会员管家",
+  "idx": "04",
+  "canvas": "1064x1825",
+  "png": "ClawHunt_MemberFeature_concierge_1080x1920-v1.png",
+  "sha256": "25fedfb61cc459f75bc33fa848ff90cdf8e71b1e79f28a70f36089b23b98aefc"
+ },
+ "concierge_34": {
+  "feature": "concierge",
+  "spec": "34",
+  "master_edit": false,
+  "benefit_text": "空间服务与会员权益随时问，疑难转人工",
+  "benefit_len": 18,
+  "points": [
+   "全天在线",
+   "权益咨询",
+   "疑难转人工"
+  ],
+  "point_lens": [
+   4,
+   4,
+   5
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "会员管家",
+  "idx": "04",
+  "canvas": "1226x1561",
+  "png": "ClawHunt_MemberFeature_concierge_1242x1656-v1.png",
+  "sha256": "53e22c1fd94c199f829347a0e9e934d2b99972a66fdc2f5572811a8ad2055d01"
+ },
+ "benefits_portrait": {
+  "feature": "benefits",
+  "spec": "portrait",
+  "master_edit": false,
+  "benefit_text": "权益余量随时查，每一项都用得明白",
+  "benefit_len": 16,
+  "points": [
+   "余量查询",
+   "使用记录",
+   "到期提醒"
+  ],
+  "point_lens": [
+   4,
+   4,
+   4
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "会员权益",
+  "idx": "05",
+  "canvas": "1064x1825",
+  "png": "ClawHunt_MemberFeature_benefits_1080x1920-v1.png",
+  "sha256": "94d0a8f4c6fd0cc4f039f7e7bf4e5df31a06a98e039a3e577ddaaa537bd78f8f"
+ },
+ "benefits_34": {
+  "feature": "benefits",
+  "spec": "34",
+  "master_edit": false,
+  "benefit_text": "权益余量随时查，每一项都用得明白",
+  "benefit_len": 16,
+  "points": [
+   "余量查询",
+   "使用记录",
+   "到期提醒"
+  ],
+  "point_lens": [
+   4,
+   4,
+   4
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "会员权益",
+  "idx": "05",
+  "canvas": "1226x1561",
+  "png": "ClawHunt_MemberFeature_benefits_1242x1656-v1.png",
+  "sha256": "925765f395ff86fb2d200c2a590e859e6a38132b415f923a609d32c8ae38302d"
+ },
+ "updates_portrait": {
+  "feature": "updates",
+  "spec": "portrait",
+  "master_edit": false,
+  "benefit_text": "会员企业最新进展，一手掌握",
+  "benefit_len": 13,
+  "points": [
+   "动态流",
+   "关注企业",
+   "更新推送"
+  ],
+  "point_lens": [
+   3,
+   4,
+   4
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "会员动态",
+  "idx": "06",
+  "canvas": "1064x1825",
+  "png": "ClawHunt_MemberFeature_updates_1080x1920-v1.png",
+  "sha256": "3be75c017ef9eb9ffc2674430718c66cec0bc9ae89f2034df0b53bb05b7fc569"
+ },
+ "updates_34": {
+  "feature": "updates",
+  "spec": "34",
+  "master_edit": false,
+  "benefit_text": "会员企业最新进展，一手掌握",
+  "benefit_len": 13,
+  "points": [
+   "动态流",
+   "关注企业",
+   "更新推送"
+  ],
+  "point_lens": [
+   3,
+   4,
+   4
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "会员动态",
+  "idx": "06",
+  "canvas": "1226x1561",
+  "png": "ClawHunt_MemberFeature_updates_1242x1656-v1.png",
+  "sha256": "413bd7508cddd2cc4160bb7ec2e778a7621c3a18daeafba0351ba0645f1692ac"
+ },
+ "profile_portrait_edit": {
+  "feature": "profile",
+  "spec": "portrait",
+  "master_edit": true,
+  "benefit_text": "填一次，全平台资源方都能看见你",
+  "benefit_len": 15,
+  "points": [
+   "一键建档",
+   "信息一次填全",
+   "资源方可见"
+  ],
+  "point_lens": [
+   4,
+   6,
+   5
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "企业档案",
+  "idx": "01",
+  "canvas": "1064x1825",
+  "png": "ClawHunt_MemberFeature_profile_1080x1920-v1-edit.png"
+ },
+ "profile_34_edit": {
+  "feature": "profile",
+  "spec": "34",
+  "master_edit": true,
+  "benefit_text": "填一次，全平台资源方都能看见你",
+  "benefit_len": 15,
+  "points": [
+   "一键建档",
+   "信息一次填全",
+   "资源方可见"
+  ],
+  "point_lens": [
+   4,
+   6,
+   5
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "企业档案",
+  "idx": "01",
+  "canvas": "1226x1561",
+  "png": "ClawHunt_MemberFeature_profile_1242x1656-v1-edit.png"
+ },
+ "matching_portrait_edit": {
+  "feature": "matching",
+  "spec": "portrait",
+  "master_edit": true,
+  "benefit_text": "提需求，专员帮你找到合适的会员企业",
+  "benefit_len": 17,
+  "points": [
+   "提交需求",
+   "专员对接",
+   "精准匹配"
+  ],
+  "point_lens": [
+   4,
+   4,
+   4
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "资源对接",
+  "idx": "02",
+  "canvas": "1064x1825",
+  "png": "ClawHunt_MemberFeature_matching_1080x1920-v1-edit.png"
+ },
+ "matching_34_edit": {
+  "feature": "matching",
+  "spec": "34",
+  "master_edit": true,
+  "benefit_text": "提需求，专员帮你找到合适的会员企业",
+  "benefit_len": 17,
+  "points": [
+   "提交需求",
+   "专员对接",
+   "精准匹配"
+  ],
+  "point_lens": [
+   4,
+   4,
+   4
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "资源对接",
+  "idx": "02",
+  "canvas": "1226x1561",
+  "png": "ClawHunt_MemberFeature_matching_1242x1656-v1-edit.png"
+ },
+ "events_portrait_edit": {
+  "feature": "events",
+  "spec": "portrait",
+  "master_edit": true,
+  "benefit_text": "公开活动、会员专场、闭门会一键报名",
+  "benefit_len": 17,
+  "points": [
+   "活动日历",
+   "一键报名",
+   "满员候补"
+  ],
+  "point_lens": [
+   4,
+   4,
+   4
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "活动报名",
+  "idx": "03",
+  "canvas": "1064x1825",
+  "png": "ClawHunt_MemberFeature_events_1080x1920-v1-edit.png"
+ },
+ "events_34_edit": {
+  "feature": "events",
+  "spec": "34",
+  "master_edit": true,
+  "benefit_text": "公开活动、会员专场、闭门会一键报名",
+  "benefit_len": 17,
+  "points": [
+   "活动日历",
+   "一键报名",
+   "满员候补"
+  ],
+  "point_lens": [
+   4,
+   4,
+   4
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "活动报名",
+  "idx": "03",
+  "canvas": "1226x1561",
+  "png": "ClawHunt_MemberFeature_events_1242x1656-v1-edit.png"
+ },
+ "concierge_portrait_edit": {
+  "feature": "concierge",
+  "spec": "portrait",
+  "master_edit": true,
+  "benefit_text": "空间服务与会员权益随时问，疑难转人工",
+  "benefit_len": 18,
+  "points": [
+   "全天在线",
+   "权益咨询",
+   "疑难转人工"
+  ],
+  "point_lens": [
+   4,
+   4,
+   5
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "会员管家",
+  "idx": "04",
+  "canvas": "1064x1825",
+  "png": "ClawHunt_MemberFeature_concierge_1080x1920-v1-edit.png"
+ },
+ "concierge_34_edit": {
+  "feature": "concierge",
+  "spec": "34",
+  "master_edit": true,
+  "benefit_text": "空间服务与会员权益随时问，疑难转人工",
+  "benefit_len": 18,
+  "points": [
+   "全天在线",
+   "权益咨询",
+   "疑难转人工"
+  ],
+  "point_lens": [
+   4,
+   4,
+   5
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "会员管家",
+  "idx": "04",
+  "canvas": "1226x1561",
+  "png": "ClawHunt_MemberFeature_concierge_1242x1656-v1-edit.png"
+ },
+ "benefits_portrait_edit": {
+  "feature": "benefits",
+  "spec": "portrait",
+  "master_edit": true,
+  "benefit_text": "权益余量随时查，每一项都用得明白",
+  "benefit_len": 16,
+  "points": [
+   "余量查询",
+   "使用记录",
+   "到期提醒"
+  ],
+  "point_lens": [
+   4,
+   4,
+   4
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "会员权益",
+  "idx": "05",
+  "canvas": "1064x1825",
+  "png": "ClawHunt_MemberFeature_benefits_1080x1920-v1-edit.png"
+ },
+ "benefits_34_edit": {
+  "feature": "benefits",
+  "spec": "34",
+  "master_edit": true,
+  "benefit_text": "权益余量随时查，每一项都用得明白",
+  "benefit_len": 16,
+  "points": [
+   "余量查询",
+   "使用记录",
+   "到期提醒"
+  ],
+  "point_lens": [
+   4,
+   4,
+   4
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "会员权益",
+  "idx": "05",
+  "canvas": "1226x1561",
+  "png": "ClawHunt_MemberFeature_benefits_1242x1656-v1-edit.png"
+ },
+ "updates_portrait_edit": {
+  "feature": "updates",
+  "spec": "portrait",
+  "master_edit": true,
+  "benefit_text": "会员企业最新进展，一手掌握",
+  "benefit_len": 13,
+  "points": [
+   "动态流",
+   "关注企业",
+   "更新推送"
+  ],
+  "point_lens": [
+   3,
+   4,
+   4
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "会员动态",
+  "idx": "06",
+  "canvas": "1064x1825",
+  "png": "ClawHunt_MemberFeature_updates_1080x1920-v1-edit.png"
+ },
+ "updates_34_edit": {
+  "feature": "updates",
+  "spec": "34",
+  "master_edit": true,
+  "benefit_text": "会员企业最新进展，一手掌握",
+  "benefit_len": 13,
+  "points": [
+   "动态流",
+   "关注企业",
+   "更新推送"
+  ],
+  "point_lens": [
+   3,
+   4,
+   4
+  ],
+  "points_ok": true,
+  "benefit_ok": true,
+  "name": "会员动态",
+  "idx": "06",
+  "canvas": "1226x1561",
+  "png": "ClawHunt_MemberFeature_updates_1242x1656-v1-edit.png"
+ }
+}

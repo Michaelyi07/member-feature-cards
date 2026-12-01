@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Member Feature Card Master — variable-driven</title>
+<style>
+/* ============ MASTER LAYER: edit these variables to re-skin all 6 instances ============ */
+:root {
+  --brand-primary: #1F2A44;
+  --brand-accent:  #E4572E;
+  --brand-secondary: #E8DCC8;
+  --master-font: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --master-bg: var(--brand-primary);
+  --master-panel: rgba(232,220,200,.10);   /* mockup panel wash */
+  --master-radius: 28px;                    /* card corner radius   */
+  --safe-margin: 96px;
+  --grid-cols: 12;
+  --grid-gutter: 48px;
+}
+/* ============ INSTANCE LAYER: per-feature overrides only ============ */
+:root {
+  --feature-index: "01";
+  --feature-icon: "\1F4E6";   /* replaced per feature via JS icon map */
+  --feature-name: "企业档案";
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+body {
+  font-family: var(--master-font);
+  background: var(--master-bg);
+  color: #fff;
+  position: relative;
+}
+.grid-guide { display: none; position: absolute; inset: var(--safe-margin); pointer-events: none; }
+body.show-grid .grid-guide { display: block; }
+.grid-guide i { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(228,87,46,.30); }
+
+/* --- header band: index chip + icon + feature name --- */
+.idx-chip {
+  position: absolute; left: var(--safe-margin); top: calc(var(--safe-margin) - 16px);
+  display: flex; align-items: center; gap: 20px;
+}
+.idx-chip .num {
+  font-size: 56px; font-weight: 900; letter-spacing: .06em;
+  color: var(--brand-accent); font-variant-numeric: tabular-nums;
+}
+.idx-chip .icon {
+  width: 84px; height: 84px; border: 3px solid var(--brand-secondary);
+  border-radius: 20px; display: flex; align-items: center; justify-content: center;
+  font-size: 44px; color: var(--brand-secondary);
+}
+.idx-chip .icon svg { width: 48px; height: 48px; }
+.feat-name {
+  position: absolute; left: var(--safe-margin); top: calc(var(--safe-margin) + 92px);
+  font-size: 92px; font-weight: 900; letter-spacing: .08em; line-height: 1.1;
+  color: #fff;
+}
+.brand-tag {
+  position: absolute; right: var(--safe-margin); top: calc(var(--safe-margin) - 6px);
+  font-size: 30px; letter-spacing: .14em; color: var(--brand-secondary);
+}
+
+/* --- benefit line --- */
+.benefit {
+  position: absolute; left: var(--safe-margin); right: var(--safe-margin);
+  top: calc(var(--safe-margin) + 240px);
+  font-size: 54px; font-weight: 700; line-height: 1.3;
+  color: var(--brand-secondary);
+}
+.benefit .accent { color: var(--brand-accent); }
+
+/* --- 3 key points --- */
+.points {
+  position: absolute; left: var(--safe-margin); right: var(--safe-margin);
+  top: calc(var(--safe-margin) + 380px);
+  display: flex; flex-direction: column; gap: 30px;
+}
+.points .pt { display: flex; align-items: center; gap: 24px; }
+.points .dot {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--brand-accent); flex: 0 0 auto;
+}
+.points .txt { font-size: 44px; font-weight: 500; color: #fff; letter-spacing: .04em; }
+
+/* --- UI mockup (wireframe) panel --- */
+.mockup {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  top: calc(var(--safe-margin) + 640px);
+  width: calc(100% - var(--safe-margin) * 2);
+  bottom: calc(var(--safe-margin) + 300px);
+  background: #fff; border-radius: var(--master-radius);
+  border: 3px solid var(--brand-secondary);
+  overflow: hidden;
+}
+.mockup .m-bar {
+  height: 72px; background: var(--brand-primary);
+  display: flex; align-items: center; gap: 14px; padding: 0 28px;
+}
+.mockup .m-bar i { width: 20px; height: 20px; border-radius: 50%; background: var(--brand-secondary); opacity: .55; }
+.mockup .m-bar b { font-size: 26px; color: #fff; font-weight: 700; margin-left: 10px; letter-spacing: .06em; }
+.mockup .m-body { position: absolute; inset: 72px 0 0 0; background: #F7F5F0; }
+
+/* wireframe row atoms, all fictional */
+.wf { position: absolute; border-radius: 12px; }
+.wf.hero { left: 32px; right: 32px; top: 28px; height: 150px; background: var(--brand-primary); opacity: .92; }
+.wf.hero span { position: absolute; left: 24px; top: 32px; font-size: 34px; font-weight: 700; color: #fff; letter-spacing: .04em; }
+.wf.hero em { position: absolute; left: 24px; bottom: 26px; font-style: normal; font-size: 24px; color: var(--brand-secondary); }
+.wf.row { height: 84px; background: #fff; border: 2px solid #E3DED2; }
+.wf.row .avatar { position: absolute; left: 20px; top: 18px; width: 48px; height: 48px; border-radius: 10px; background: var(--brand-secondary); }
+.wf.row .line1 { position: absolute; left: 84px; top: 16px; width: 46%; height: 20px; border-radius: 8px; background: #C9C2B2; }
+.wf.row .line2 { position: absolute; left: 84px; bottom: 14px; width: 30%; height: 14px; border-radius: 6px; background: #DDD6C6; }
+.wf.row .val { position: absolute; right: 20px; top: 24px; font-size: 26px; font-weight: 700; color: var(--brand-accent); font-variant-numeric: tabular-nums; }
+
+/* fictional stat strip under the rows */
+.wf.stats { position: absolute; left: 32px; right: 32px; display: flex; gap: 20px; }
+.wf.stats .chip {
+  flex: 1; background: #fff; border: 2px solid #E3DED2; border-radius: 12px;
+  height: 96px; position: relative; padding: 14px 18px;
+}
+.wf.stats .chip b { display: block; font-size: 30px; font-weight: 800; color: var(--brand-primary); font-variant-numeric: tabular-nums; }
+.wf.stats .chip span { display: block; margin-top: 6px; font-size: 20px; color: #8A8271; }
+
+/* --- footer: QR placeholder + cta --- */
+.qr {
+  position: absolute; right: var(--safe-margin); bottom: var(--safe-margin);
+  width: 168px; height: 168px; border: 3px solid var(--brand-secondary);
+  background: #fff; display: flex; align-items: center; justify-content: center;
+  color: var(--brand-primary); font-size: 17px; text-align: center; padding: 10px;
+  border-radius: 16px;
+}
+.cta {
+  position: absolute; left: var(--safe-margin); bottom: calc(var(--safe-margin) + 6px);
+  font-size: 30px; letter-spacing: .1em; color: var(--brand-secondary);
+}
+.qr-label {
+  position: absolute; right: var(--safe-margin); bottom: calc(var(--safe-margin) - 44px);
+  font-size: 22px; color: var(--brand-secondary); letter-spacing: .06em;
+}
+</style>
+</head>
+<body>
+<div class="grid-guide" id="gridGuide"></div>
+
+<div class="idx-chip">
+  <span class="num" id="idx">01</span>
+  <span class="icon" id="icon"></span>
+</div>
+<div class="brand-tag">会员空间平台</div>
+<div class="feat-name" id="featName">企业档案</div>
+
+<div class="benefit" id="benefit">填一次，<span class="accent">全平台资源方</span>都能看见你</div>
+
+<div class="points" id="points"></div>
+
+<div class="mockup">
+  <div class="m-bar"><i></i><i></i><i></i><b id="mTitle">会员空间平台 · 企业档案</b></div>
+  <div class="m-body" id="mBody"></div>
+</div>
+
+<div class="cta">扫码进入小程序 · 每日上新</div>
+<div class="qr" id="qrLayer">QR</div>
+<div class="qr-label">二维码占位 example.invalid</div>
+
+<pre id="geo-report" style="display:none;"></pre>
+<script>
+(function () {
+  const qs = new URLSearchParams(location.search);
+  const key = qs.get('feature') || 'profile';
+  const spec = qs.get('spec') === '34' ? '34' : 'portrait';
+  const edit = qs.get('master') === 'edit';
+
+  /* ---- FEATURES: single source, mirrored from copy_manifest.csv ---- */
+  const FEATURES = {
+    profile:  { idx:'01', icon:'building', name:'企业档案', mockTitle:'会员空间平台 · 企业档案',
+      benefit:'填一次，全平台资源方都能看见你', accentFrom:3,
+      points:['一键建档','信息一次填全','资源方可见'],
+      hero:['示例科技有限公司','已完善 92% · 全部成员可见'],
+      rows:[ {l1:'企业认证信息', l2:'示例科技有限公司 · 已核验', val:'已认证'}, {l1:'主营业务', l2:'智能硬件方案 · 联系人：张三（虚构）', val:'92%'} ],
+      stats:[['92%','档案完整度'],['312','可见资源方'],['1,208','本月浏览']] },
+    matching: { idx:'02', icon:'handshake', name:'资源对接', mockTitle:'会员空间平台 · 资源对接',
+      benefit:'提需求，专员帮你找到合适的会员企业', accentFrom:0,
+      points:['提交需求','专员对接','精准匹配'],
+      hero:['需求单 RM-2026-1108','状态：对接中 · 专员 2 名跟进'],
+      rows:[ {l1:'需求：华东区渠道合作', l2:'预算区间面议 · 有效期 14 天', val:'3 家候选'}, {l1:'对接进展', l2:'专员已匹配 3 家会员企业 · 本周撮合', val:'进行中'} ],
+      stats:[['26','本周需求单'],['78%','撮合成功率'],['4小时','平均响应']] },
+    events:   { idx:'03', icon:'calendar', name:'活动报名', mockTitle:'会员空间平台 · 活动报名',
+      benefit:'公开活动、会员专场、闭门会一键报名', accentFrom:12,
+      points:['活动日历','一键报名','满员候补'],
+      hero:['12 月会员开放日','报名 46 / 上限 80 · 含候补队列'],
+      rows:[ {l1:'闭门会 · 新能源专场', l2:'仅限受邀会员 · 席位有限', val:'报名中'}, {l1:'会员开放日', l2:'报名 46 / 上限 80 · 满员自动候补', val:'12-18'} ],
+      stats:[['9场','本月活动'],['46','已报名'],['有','候补机制']] },
+    concierge:{ idx:'04', icon:'headset', name:'会员管家', mockTitle:'会员空间平台 · 会员管家',
+      benefit:'空间服务与会员权益随时问，疑难转人工', accentFrom:0,
+      points:['全天在线','权益咨询','疑难转人工'],
+      hero:['会员管家 · 在线','平均响应 30 秒内'],
+      rows:[ {l1:'问：会议室怎么预约？', l2:'管家：已为您预留明早 10 点 · 张三（虚构）', val:'已解决'}, {l1:'服务时间', l2:'7×24 小时在线 · 疑难问题转人工', val:'在线'} ],
+      stats:[['30秒','平均响应'],['98%','满意度'],['秒级','转人工']] },
+    benefits: { idx:'05', icon:'gift', name:'会员权益', mockTitle:'会员空间平台 · 会员权益',
+      benefit:'权益余量随时查，每一项都用得明白', accentFrom:0,
+      points:['余量查询','使用记录','到期提醒'],
+      hero:['本月权益总览','剩余 6 项可用 · 2 项即将到期'],
+      rows:[ {l1:'会议室时长', l2:'本月剩余 12 小时 · 12-15 到期', val:'12h'}, {l1:'接待场地券', l2:'本月剩余 2 张 · 用量记录可查', val:'2张'} ],
+      stats:[['6项','可用权益'],['2项','即将到期'],['14次','本月已用']] },
+    updates:  { idx:'06', icon:'megaphone', name:'会员动态', mockTitle:'会员空间平台 · 会员动态',
+      benefit:'会员企业最新进展，一手掌握', accentFrom:0,
+      points:['动态流','关注企业','更新推送'],
+      hero:['今日会员动态 8 条','来自 5 家关注企业'],
+      rows:[ {l1:'示例科技有限公司', l2:'发布新品线 · 寻求代工合作', val:'2小时前'}, {l1:'某某贸易有限公司', l2:'开放 3 个联合试点名额', val:'今天'} ],
+      stats:[['8条','今日动态'],['5家','关注企业'],['32条','本周更新']] }
+  };
+
+  /* unified icon set: 24x24 grid, 2px stroke, round caps (per proposal AC4 boundary) */
+  const ICONS = {
+    building:  '<svg viewBox="0 0 24 24" fill="none" stroke="#E8DCC8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M4 21h17"/><path d="M8 7h2M8 11h2M8 15h2M12 7h1M12 11h1"/></svg>',
+    handshake: '<svg viewBox="0 0 24 24" fill="none" stroke="#E8DCC8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l-1.5-1.5"/><path d="M2 10l4-4 4 1 4-1 4 4"/><path d="M2 10v4l3 3"/><path d="M22 10v4l-3.5 3.5c-.8.8-2 .8-2.8 0L14 15.7"/><path d="M7 12l3.5 3.5c.8.8 2 .8 2.8 0L16 13"/></svg>',
+    calendar:  '<svg viewBox="0 0 24 24" fill="none" stroke="#E8DCC8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg>',
+    headset:   '<svg viewBox="0 0 24 24" fill="none" stroke="#E8DCC8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="4" height="6" rx="1.5"/><rect x="18" y="14" width="4" height="6" rx="1.5"/><path d="M20 20a3 3 0 0 1-3 3h-3"/></svg>',
+    gift:      '<svg viewBox="0 0 24 24" fill="none" stroke="#E8DCC8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="4" rx="1"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/><path d="M12 9v12"/><path d="M12 9c-2 0-4.5-.6-4.5-3A2.5 2.5 0 0 1 10 3.5c1.6 0 2 2.4 2 5.5zM12 9c2 0 4.5-.6 4.5-3A2.5 2.5 0 0 0 14 3.5c-1.6 0-2 2.4-2 5.5z"/></svg>',
+    megaphone: '<svg viewBox="0 0 24 24" fill="none" stroke="#E8DCC8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 1 2 5h2l-1.6-5.2"/><path d="M3 11l14-6v13L3 14z"/><path d="M20 9a3 3 0 0 1 0 6"/></svg>'
+  };
+
+  const v = FEATURES[key] || FEATURES.profile;
+
+  /* ---- render ---- */
+  document.getElementById('idx').textContent = v.idx;
+  document.getElementById('icon').innerHTML = ICONS[v.icon];
+  document.getElementById('featName').textContent = v.name;
+  document.getElementById('mTitle').textContent = v.mockTitle;
+  document.title = 'Feature ' + v.idx + ' ' + v.name;
+
+  // benefit line: accent a phrase via accentFrom char offset (single span)
+  const bl = document.getElementById('benefit');
+  bl.textContent = '';
+  const acc = v.accentFrom, txt = v.benefit;
+  if (acc > 0) {
+    const tail = document.createElement('span');
+    tail.textContent = txt.slice(acc);
+    tail.className = 'accent';
+    bl.appendChild(document.createTextNode(txt.slice(0, acc)));
+    bl.appendChild(tail);
+  } else { bl.textContent = txt; }
+
+  const pts = document.getElementById('points');
+  pts.innerHTML = '';
+  for (const p of v.points) {
+    const row = document.createElement('div'); row.className = 'pt';
+    const dot = document.createElement('i'); dot.className = 'dot';
+    const t = document.createElement('span'); t.className = 'txt'; t.textContent = p;
+    row.appendChild(dot); row.appendChild(t); pts.appendChild(row);
+  }
+
+  // wireframe mockup body (all fictional)
+  const body = document.getElementById('mBody');
+  body.innerHTML = '';
+  const hero = document.createElement('div'); hero.className = 'wf hero';
+  const h1 = document.createElement('span'); h1.textContent = v.hero[0];
+  const h2 = document.createElement('em'); h2.textContent = v.hero[1];
+  hero.appendChild(h1); hero.appendChild(h2); body.appendChild(hero);
+
+  let top = 208;
+  for (const r of v.rows) {
+    const row = document.createElement('div'); row.className = 'wf row';
+    row.style.left = '32px'; row.style.right = '32px'; row.style.top = top + 'px';
+    const av = document.createElement('i'); av.className = 'avatar'; row.appendChild(av);
+    if (r.l1) {
+      const t1 = document.createElement('b');
+      t1.style.cssText = 'position:absolute;left:84px;top:14px;font-size:26px;color:#1F2A44;font-weight:700;letter-spacing:.03em;white-space:nowrap';
+      t1.textContent = r.l1; row.appendChild(t1);
+    }
+    if (r.l2) {
+      const t2 = document.createElement('span');
+      t2.style.cssText = 'position:absolute;left:84px;bottom:12px;right:28px;font-size:21px;color:#8A8271;font-weight:500;white-space:nowrap;overflow:hidden';
+      t2.textContent = r.l2; row.appendChild(t2);
+    }
+    if (r.val) { const va = document.createElement('span'); va.className = 'val'; va.textContent = r.val; row.appendChild(va); }
+    body.appendChild(row); top += 104;
+  }
+  if (v.stats) {
+    const strip = document.createElement('div'); strip.className = 'wf stats';
+    strip.style.top = (top + 16) + 'px';
+    for (const [num, label] of v.stats) {
+      const chip = document.createElement('div'); chip.className = 'chip';
+      const b = document.createElement('b'); b.textContent = num;
+      const s = document.createElement('span'); s.textContent = label;
+      chip.appendChild(b); chip.appendChild(s); strip.appendChild(chip);
+    }
+    body.appendChild(strip);
+  }
+
+  // scale atoms for the 3:4 spec (same layout, proportionally tighter)
+  if (spec === '34') {
+    document.documentElement.style.setProperty('--safe-margin', '72px');
+    document.getElementById('featName').style.fontSize = '76px';
+    document.getElementById('benefit').style.fontSize = '46px';
+    document.getElementById('benefit').style.top = 'calc(var(--safe-margin) + 200px)';
+    pts.style.top = 'calc(var(--safe-margin) + 320px)';
+    pts.style.gap = '22px';
+    document.querySelectorAll('.points .txt').forEach(e => e.style.fontSize = '38px');
+    const mk = document.querySelector('.mockup');
+    mk.style.top = 'calc(var(--safe-margin) + 600px)';
+    mk.style.bottom = 'calc(var(--safe-margin) + 240px)';
+  }
+
+  // ---- master-edit sync demo: recolor via MASTER variables only (?master=edit) ----
+  if (edit) {
+    document.documentElement.style.setProperty('--master-bg', '#2B3A5C');
+    document.documentElement.style.setProperty('--brand-accent', '#F0813F');
+  }
+
+  const guide = document.getElementById('gridGuide');
+  for (let i = 0; i <= 12; i++) {
+    const bar = document.createElement('i');
+    bar.style.left = (i / 12 * 100) + '%';
+    guide.appendChild(bar);
+  }
+
+  // ---- geo report: benefit/points length audit (code points) ----
+  const cp = s => Array.from(s).length;
+  const W = window.innerWidth, H = window.innerHeight;
+  const benefitEl = document.getElementById('benefit');
+  const report = {
+    feature: key, spec: spec, master_edit: edit,
+    benefit_text: v.benefit, benefit_len: cp(v.benefit),
+    points: v.points, point_lens: v.points.map(cp),
+    points_ok: v.points.length === 3 && v.points.every(p => cp(p) <= 14),
+    benefit_ok: cp(v.benefit) <= 20,
+    name: v.name, idx: v.idx,
+    canvas: W + 'x' + H
+  };
+  document.getElementById('geo-report').textContent = JSON.stringify(report);
+})();
+</script>
+</body>
+</html>
